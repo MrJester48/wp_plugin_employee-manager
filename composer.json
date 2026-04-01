@@ -1,0 +1,20 @@
+{
+    "name": "wedevs/employee-manager",
+    "description": "A professional tool for managing employee records and internal team data.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "weDevs",
+            "email": "info@wedevs.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "WeDevs\\EmployeeManager\\": "includes/"
+        },
+        "files": []
+    }
+}

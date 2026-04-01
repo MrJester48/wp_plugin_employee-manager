@@ -1,67 +1,113 @@
 <?php
 /**
- * Copyright (c) 2026 weDevs (email: mehedi@weDevs.com). All rights reserved.
- *
- * Released under the GPL license
- * http://www.opensource.org/licenses/gpl-license.php
- *
- * This is an add-on for WordPress
- * http://wordpress.org/
- *
- * ****************************************************************************
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
- *
- * ****************************************************************************
- */
-
-/**
  * Plugin Name:       Employee Manager
- * Plugin URI:        https://wordpress.org/plugins/employee-manager/
+ * Plugin URI:        https://wedevs.com/
  * Description:       A professional tool for managing employee records and internal team data.
  * Version:           1.0.0
- * Requires at least: 6.0
- * Requires PHP:      7.4
- * Author:            Md. Mehedi Hasan
- * Author URI:        https://weDevs.com/
+ * Author:            weDevs
+ * Author URI:        https://wedevs.com/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       employee-manager
  */
 
-// Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-/**if( is_admin() ){
-    require_once dirname( __FILE__ ) . '/includes/admin/profile.php';
-}*/
-
-/**
- * Print SEO tags in the header
- * * @return void
- */
-function employee_manager_seo_tags() {
-    ?>
-    <meta name="description" content="Employee Management System | Powered by weDevs" />
-    <meta name="keywords" content="employee, manager, hr, php, wordpress, wedevs" />
-    <?php
+// Check if composer autoload exists (Phase 1 preparation)
+if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
+    require_once __DIR__ . '/vendor/autoload.php';
 }
-add_action( 'wp_head', 'employee_manager_seo_tags' );
 
 /**
- * Add a custom message to the site footer
+ * The main plugin class
  */
+final class Employee_Manager {
+
+    /**
+     * Plugin version
+     *
+     * @var string
+     */
+    const version = '1.0.0';
+
+    /**
+     * Class constructor
+     */
+    private function __construct() {
+        $this->define_constants();
+
+        register_activation_hook( __FILE__, [ $this, 'activate' ] );
+
+        add_action( 'plugins_loaded', [ $this, 'init_plugin' ] );
+    }
+
+    /**
+     * Initializes a singleton instance
+     *
+     * @return \Employee_Manager
+     */
+    public static function init() {
+        static $instance = false;
+
+        if ( ! $instance ) {
+            $instance = new self();
+        }
+
+        return $instance;
+    }
+
+    /**
+     * Define the required plugin constants
+     *
+     * @return void
+     */
+    public function define_constants() {
+        define( 'EMPLOYEE_MANAGER_VERSION', self::version );
+        define( 'EMPLOYEE_MANAGER_FILE', __FILE__ );
+        define( 'EMPLOYEE_MANAGER_PATH', __DIR__ );
+        define( 'EMPLOYEE_MANAGER_URL', plugins_url( '', EMPLOYEE_MANAGER_FILE ) );
+        define( 'EMPLOYEE_MANAGER_ASSETS', EMPLOYEE_MANAGER_URL . '/assets' );
+    }
+
+    /**
+     * Initialize the plugin
+     *
+     * @return void
+     */
+    public function init_plugin() {
+        if ( is_admin() ) {
+            new WeDevs\EmployeeManager\Admin();
+        }
+    }
+
+    /**
+     * Do stuff upon plugin activation
+     *
+     * @return void
+     */
+    public function activate() {
+        $installed = get_option( 'employee_manager_installed' );
+
+        if ( ! $installed ) {
+            update_option( 'employee_manager_installed', time() );
+        }
+
+        update_option( 'employee_manager_version', EMPLOYEE_MANAGER_VERSION );
+        
+        // This is also where we will call our Database Table creation function later
+    }
+}
+
+/**
+ * Initializes the main plugin
+ *
+ * @return \Employee_Manager
+ */
+function employee_manager() {
+    return Employee_Manager::init();
+}
+
+// kick-off the plugin
+employee_manager();
