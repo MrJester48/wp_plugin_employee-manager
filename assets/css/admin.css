@@ -1,0 +1,55 @@
+/* Form Card Styling */
+.em-card-form {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-top: 20px;
+    max-width: 850px;
+}
+
+/* Aligning Spinner with Button */
+.em-card-form .submit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.em-card-form .spinner {
+    float: none;
+    margin: 0;
+    visibility: hidden;
+}
+
+.em-card-form .spinner.is-active {
+    visibility: visible;
+}
+
+/* Table Enhancements */
+.column-actions {
+    width: 140px;
+    text-align: right;
+}
+
+.em-delete-row {
+    color: #d63638;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.em-delete-row:hover {
+    color: #b32d2e;
+    text-decoration: underline;
+}
+
+/* Header/Search Layout */
+.em-list-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+#em-ajax-notice {
+    margin: 20px 0;
+}
